@@ -46,16 +46,13 @@ body {
 }
 
 .logo-placeholder {
-  width: 34px;
-  height: 34px;
-  border: 1px dashed var(--text-muted);
-  border-radius: 6px;
-  background-color: var(--bg-code);
+  width: 36px;
+  height: 36px;
+  border: none !important;
+  background: transparent !important;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.65rem;
-  color: var(--text-muted);
   overflow: hidden;
 }
 
@@ -63,6 +60,7 @@ body {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  display: block;
 }
 
 .brand-name {
@@ -112,47 +110,22 @@ body {
 }
 
 .banner-placeholder {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  background-color: var(--bg-surface);
-  border: 1px dashed var(--text-muted);
-  border-radius: 8px;
-  padding: 1.75rem 2rem;
-  margin-bottom: 2.25rem;
-}
-
-.banner-logo-slot {
-  width: 84px;
-  height: 84px;
-  flex-shrink: 0;
-  border: 1px dashed var(--text-muted);
-  border-radius: 8px;
-  background-color: var(--bg-code);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 10px;
   overflow: hidden;
+  margin-bottom: 2rem;
+  background: transparent;
+  max-width: 100%;
 }
 
-.banner-logo-slot img {
+.banner-full-img,
+.banner-placeholder img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.banner-text-slot h1 {
-  font-size: 1.9rem;
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-}
-
-.banner-text-slot p {
-  font-size: 0.98rem;
-  color: var(--text-muted);
-  margin: 0;
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
 }
 
 section {
