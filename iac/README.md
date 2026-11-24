@@ -120,15 +120,6 @@ curl -k -I https://localhost
 
 ---
 
-## Adendo: Rodando na AWS EC2 (Para Testes da Turma)
-
-Como na disciplina cada aluno testa a infraestrutura dos colegas usando uma máquina virtual na **AWS EC2**, o script `setup-server.sh` traz duas adaptações pensadas especificamente para a nuvem da AWS:
-
-1. **Detecção Automática da EC2 + Certificado Let's Encrypt Real (`INSECURE=false`):**
-   - Ao identificar que está rodando em uma instância Amazon EC2, o script consulta `https://checkip.amazonaws.com` para descobrir o IP público e ativa o **Let's Encrypt (`tls.certresolver=letsencrypt`)** no Traefik com validação TLS completa (`INSECURE=false`). Se quiser associar um e-mail à conta ACME do Let's Encrypt, basta informar `TRAEFIK_ACME_MAIL=seu@email.com sudo -E ./setup-server.sh`. Em cerca de **15 segundos** após o script terminar, `https://nuvemcore.<IP-PUBLICO-EC2>.nip.io` já abre com cadeado HTTPS válido no navegador.
-2. **Preservação dos Spaces quando a instância EC2 muda de IP:**
-   - Na AWS (sem Elastic IP fixo), desligar e religar a instância gera um novo IP público.
-   - O `setup-server.sh` salva o domínio anterior em `.last_domain`. Se você rodar `sudo ./setup-server.sh` após o IP mudar, ele **não apaga** os seus volumes: ele apenas substitui o domínio antigo pelo novo nos arquivos de configuração internos (`opencloud-config`), preservando todos os *Spaces*, usuários e documentos já criados!
 
 ### Checklist Rápido na AWS EC2 antes de rodar o script:
 - **Imagem (AMI):** Ubuntu Server 22.04 LTS ou 24.04 LTS.
