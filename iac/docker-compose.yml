@@ -1,17 +1,19 @@
 # ==============================================================================
 # Docker Compose — Solução NuvemCore (Baseada no motor OpenCloud 9.0.0)
 # ==============================================================================
-# Arquitetura em microsserviços isolados na rede interna 'opencloud-net':
-#   1. traefik     -> Proxy Reverso de borda e terminação TLS/Let's Encrypt (80/443)
-#   2. opencloud   -> Motor NuvemCore em Go (database-less), IDP, Spaces e WOPI
-#   3. radicale    -> Servidor de Calendário e Contatos (CalDAV/CardDAV)
-#   4. collabora   -> Edição simultânea no navegador (.xlsx, .docx, .pptx) + Proof Key
-#   5. yjs         -> Sincronização colaborativa WebSockets em tempo real
+# Arquitetura com 5 serviços permanentes + 1 container de inicialização (one-shot)
+# isolados na rede bridge interna 'opencloud-net' (apenas o Traefik publica portas):
+#   1. traefik             -> Proxy Reverso de borda e terminação TLS/HTTPS (80/443)
+#   2. opencloud           -> Motor NuvemCore em Go (database-less), IDP, Spaces e WOPI
+#   3. radicale            -> Servidor de Calendário e Contatos (CalDAV/CardDAV)
+#   4. collabora           -> Edição simultânea no navegador (.xlsx, .docx, .pptx)
+#   5. yjs                 -> Sincronização colaborativa WebSockets em tempo real
+#   6. collabora-proof-key -> Container one-shot que gera a chave RSA do protocolo WOPI
 # ==============================================================================
 
 services:
   # ----------------------------------------------------------------------------
-  # 1. TRAEFIK — Proxy Reverso e Terminação SSL/HTTPS (Let's Encrypt ACME)
+  # 1. TRAEFIK — Proxy Reverso e Terminação SSL/HTTPS (Único com portas no host)
   # ----------------------------------------------------------------------------
   traefik:
     image: traefik:v3.7.16
@@ -25,7 +27,7 @@ services:
     entrypoint: ["/bin/sh", "/opt/traefik/bin/docker-entrypoint-override.sh"]
     environment:
       - "TRAEFIK_SERVICES_TLS_CONFIG=${TRAEFIK_SERVICES_TLS_CONFIG:-tls.certresolver=letsencrypt}"
-      - "TRAEFIK_ACME_MAIL=${TRAEFIK_ACME_MAIL:-arthurssivieira@gmail.com}"
+      - "TRAEFIK_ACME_MAIL=${TRAEFIK_ACME_MAIL:-}"
       - "TRAEFIK_ACME_CASERVER=${TRAEFIK_ACME_CASERVER:-https://acme-v02.api.letsencrypt.org/directory}"
       - "TRAEFIK_LOG_LEVEL=${TRAEFIK_LOG_LEVEL:-ERROR}"
       - "TRAEFIK_ACCESS_LOG=${TRAEFIK_ACCESS_LOG:-false}"
@@ -37,6 +39,7 @@ services:
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock:ro"
       - "./config/traefik/docker-entrypoint-override.sh:/opt/traefik/bin/docker-entrypoint-override.sh:ro"
+      - "./config/traefik/dynamic:/etc/traefik/dynamic:ro"
       - "traefik-certs:/certs"
 
   # ----------------------------------------------------------------------------
@@ -56,7 +59,7 @@ services:
       OC_URL: https://${OC_DOMAIN:-nuvemcore.192.168.20.10.nip.io}
       OC_LOG_LEVEL: info
       PROXY_TLS: "false"
-      OC_INSECURE: "${INSECURE:-true}"
+      OC_INSECURE: "${INSECURE:-false}"
       IDM_CREATE_DEMO_USERS: "false"
       IDM_ADMIN_PASSWORD: "${INITIAL_ADMIN_PASSWORD:-NuvemCore2026}"
       OC_PASSWORD_POLICY_MIN_SPECIAL_CHARACTERS: "0"
@@ -74,8 +77,8 @@ services:
       COLLABORATION_APP_PRODUCT: "Collabora"
       COLLABORATION_APP_ADDR: https://${COLLABORA_DOMAIN:-collabora.192.168.20.10.nip.io}
       COLLABORATION_APP_ICON: https://${COLLABORA_DOMAIN:-collabora.192.168.20.10.nip.io}/favicon.ico
-      COLLABORATION_APP_INSECURE: "${INSECURE:-true}"
-      COLLABORATION_CS3API_DATAGATEWAY_INSECURE: "${INSECURE:-true}"
+      COLLABORATION_APP_INSECURE: "${INSECURE:-false}"
+      COLLABORATION_CS3API_DATAGATEWAY_INSECURE: "${INSECURE:-false}"
       WEB_OPTION_YJS_SERVER_URL: wss://${OC_DOMAIN:-nuvemcore.192.168.20.10.nip.io}/yjs
     volumes:
       - ./config/opencloud/csp.yaml:/etc/opencloud/csp.yaml:ro
@@ -101,7 +104,7 @@ services:
   # 3. RADICALE — Servidor de Calendário e Contatos (CalDAV / CardDAV)
   # ----------------------------------------------------------------------------
   radicale:
-    image: tomsquest/docker-radicale:latest
+    image: tomsquest/docker-radicale:3.9.2.0
     container_name: nuvemcore-radicale
     restart: always
     networks:
@@ -148,14 +151,14 @@ services:
       aliasgroup1: https://${OC_DOMAIN:-nuvemcore.192.168.20.10.nip.io}
       extra_params: >
         --o:ssl.enable=false
-        --o:ssl.ssl_verification=false
+        --o:ssl.ssl_verification=${COLLABORA_SSL_VERIFICATION:-true}
         --o:ssl.termination=true
         --o:welcome.enable=false
         --o:net.frame_ancestors=${OC_DOMAIN:-nuvemcore.192.168.20.10.nip.io}
         --o:net.lok_allow.host[14]=${OC_DOMAIN:-nuvemcore.192.168.20.10.nip.io}
         --o:home_mode.enable=false
-      username: admin
-      password: "${INITIAL_ADMIN_PASSWORD:-NuvemCore2026}"
+      username: ${COLLABORA_ADMIN_USER:-admin}
+      password: "${COLLABORA_ADMIN_PASSWORD:-${INITIAL_ADMIN_PASSWORD:-NuvemCore2026}}"
     cap_add:
       - SYS_ADMIN
     security_opt:

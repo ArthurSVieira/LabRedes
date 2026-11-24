@@ -1,4 +1,7 @@
 # Arquivos gerados automaticamente pelo setup-server.sh
 iac/.env
 iac/.last_domain
+iac/config/traefik/dynamic/*.crt
+iac/config/traefik/dynamic/*.key
+iac/config/traefik/dynamic/certs.yml
 .DS_Store

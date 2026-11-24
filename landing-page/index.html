@@ -55,7 +55,7 @@
       <section id="arquitetura">
         <h2>2. Arquitetura de Serviços (Docker Compose)</h2>
         <p>
-          A automação na pasta <code>/iac</code> sobe 5 containers isolados na rede interna <code>opencloud-net</code>. Apenas o proxy reverso escuta nas portas 80 e 443 do sistema operacional:
+          A automação na pasta <code>/iac</code> sobe 5 containers permanentes mais 1 container de inicialização (<em>one-shot</em>) isolados na rede interna <code>opencloud-net</code>. Apenas o proxy reverso publica as portas 80 e 443 no sistema operacional:
         </p>
 
         <table class="doc-table">
@@ -72,7 +72,7 @@
               <td><code>nuvemcore-traefik</code></td>
               <td><code>traefik:v3.7.16</code></td>
               <td><code>80 / 443</code></td>
-              <td>Proxy reverso de borda e gerenciamento de certificados TLS (Let's Encrypt).</td>
+              <td>Proxy reverso de borda e gerenciamento de certificados TLS (Let's Encrypt ou TLS local).</td>
             </tr>
             <tr>
               <td><code>nuvemcore-opencloud</code></td>
@@ -94,9 +94,15 @@
             </tr>
             <tr>
               <td><code>nuvemcore-radicale</code></td>
-              <td><code>tomsquest/docker-radicale:latest</code></td>
+              <td><code>tomsquest/docker-radicale:3.9.2.0</code></td>
               <td><code>5232/tcp</code></td>
               <td>Servidor de agendas e contatos CalDAV/CardDAV (rota <code>/caldav/</code>).</td>
+            </tr>
+            <tr>
+              <td><code>nuvemcore-collabora-proof-key</code></td>
+              <td><code>alpine/openssl:3.5.9</code></td>
+              <td><em>one-shot</em></td>
+              <td>Executa uma única vez na primeira subida para gerar a chave RSA do protocolo WOPI.</td>
             </tr>
           </tbody>
         </table>
@@ -278,9 +284,9 @@ curl -k -I https://localhost</code></pre>
         </details>
 
         <details class="faq-item">
-          <summary>Por que as portas internas (9200, 9980, 5232) não abrem direto pelo IP?</summary>
+          <summary>Por que as portas internas (9200, 9980, 5232, 1234) não abrem direto pelo IP?</summary>
           <p>
-            O firewall local UFW bloqueia o acesso externo às portas internas dos containers. Toda comunicação entra exclusivamente via HTTPS (porta <code>443</code>) através do proxy reverso Traefik.
+            Por arquitetura de segurança, os serviços internos não publicam portas no host no <code>docker-compose.yml</code>, permanecendo isolados na rede bridge <code>opencloud-net</code>, enquanto o firewall <code>UFW</code> protege o sistema operacional (portas <code>22</code>, <code>80</code> e <code>443</code>). Toda comunicação web entra exclusivamente via HTTPS pelo proxy reverso Traefik.
           </p>
         </details>
 
