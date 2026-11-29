@@ -31,9 +31,3 @@ additional_policies:
         skip_x_access_token: true
         additional_headers:
           - X-Script-Name: /carddav
-      - endpoint: /caldav/.web/
-        backend: http://radicale:5232/
-        unprotected: true
-        skip_x_access_token: true
-        additional_headers:
-          - X-Script-Name: /caldav

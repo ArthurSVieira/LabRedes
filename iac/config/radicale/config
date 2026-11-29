@@ -28,3 +28,4 @@ predefined_collections = {
 
 [web]
 type = internal
+prefer_browser_login = True
