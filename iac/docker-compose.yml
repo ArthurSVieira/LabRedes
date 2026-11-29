@@ -59,6 +59,7 @@ services:
       OC_URL: https://${OC_DOMAIN:-nuvemcore.192.168.20.10.nip.io}
       OC_LOG_LEVEL: info
       PROXY_TLS: "false"
+      PROXY_ENABLE_BASIC_AUTH: "true"
       OC_INSECURE: "${INSECURE:-false}"
       IDM_CREATE_DEMO_USERS: "false"
       IDM_ADMIN_PASSWORD: "${INITIAL_ADMIN_PASSWORD:-NuvemCore2026}"
@@ -81,12 +82,12 @@ services:
       COLLABORATION_CS3API_DATAGATEWAY_INSECURE: "${INSECURE:-false}"
       WEB_OPTION_YJS_SERVER_URL: wss://${OC_DOMAIN:-nuvemcore.192.168.20.10.nip.io}/yjs
     volumes:
+      - opencloud-config:/etc/opencloud
+      - opencloud-data:/var/lib/opencloud
       - ./config/opencloud/csp.yaml:/etc/opencloud/csp.yaml:ro
       - ./config/opencloud/apps.yaml:/etc/opencloud/apps.yaml:ro
       - ./config/opencloud/proxy.yaml:/etc/opencloud/proxy.yaml:ro
       - ./config/opencloud/banned-password-list.txt:/etc/opencloud/banned-password-list.txt:ro
-      - opencloud-config:/etc/opencloud
-      - opencloud-data:/var/lib/opencloud
     labels:
       - "traefik.enable=true"
       - "traefik.http.middlewares.hsts-header.headers.stsSeconds=31536000"
@@ -104,16 +105,15 @@ services:
   # 3. RADICALE — Servidor de Calendário e Contatos (CalDAV / CardDAV)
   # ----------------------------------------------------------------------------
   radicale:
-    image: tomsquest/docker-radicale:3.9.2.0
+    image: opencloudeu/radicale:v3.9.2
     container_name: nuvemcore-radicale
+    user: "1000:1000"
     restart: always
     networks:
       - opencloud-net
-    environment:
-      - TAKE_FILE_OWNERSHIP=false
     volumes:
-      - ./config/radicale/config:/config/config:ro
-      - radicale-data:/var/lib/radicale/collections
+      - ./config/radicale/config:/etc/radicale/config:ro
+      - radicale-data:/var/lib/radicale
 
   # ----------------------------------------------------------------------------
   # 4. COLLABORA ONLINE (+ WOPI Proof Key + Yjs) — Edição Colaborativa Web

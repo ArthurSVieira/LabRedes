@@ -27,4 +27,4 @@ predefined_collections = {
   }
 
 [web]
-type = none
+type = internal

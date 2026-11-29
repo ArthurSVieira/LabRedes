@@ -81,7 +81,7 @@ Para atender aos usuários sem lentidão, o servidor roda a pilha **NuvemCore** 
 2. **Motor OpenCloud 9 (`opencloudeu/opencloud-rolling:9.0.0` — `nuvemcore-opencloud`):** Núcleo em Go *database-less*. Cuida do login dos usuários (IDP embutido), divisão dos grupos, *Spaces* e executa o serviço **WOPI (`collaboration`) embutido** no próprio processo principal.
 3. **Collabora Online (`collabora/code:26.04.5.2.1` — `nuvemcore-collabora`) + `nuvemcore-collabora-proof-key` (`alpine/openssl:3.5.9`, *one-shot*):** Permite abrir e editar planilhas, textos e apresentações direto no navegador de forma simultânea, autenticado com chave RSA gerada na inicialização.
 4. **Yjs WebSocket (`opencloudeu/yjs:1.1.1` — `nuvemcore-yjs`):** Motor auxiliar CRDT via WebSockets (`/yjs`) para sincronização colaborativa em tempo real sem conflitos.
-5. **Radicale (`tomsquest/docker-radicale:3.9.2.0` — `nuvemcore-radicale`):** Servidor leve de calendário e contatos (CalDAV/CardDAV), integrado ao proxy do NuvemCore pela rota `/caldav/` (com cabeçalho `X-Remote-User`).
+5. **Radicale (`opencloudeu/radicale:v3.9.2` — `nuvemcore-radicale`):** Servidor leve de calendário e contatos (CalDAV/CardDAV), integrado ao proxy do NuvemCore pela rota `/caldav/` (com cabeçalho `X-Remote-User`) e interface web em `/caldav/.web/`.
 
 **Requisitos de Desempenho na Rede Local:**
 - Cada um dos 48 computadores terá conexão de **1 Gbps** via cabo Cat.6.

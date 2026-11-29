@@ -33,7 +33,7 @@ A pilha definida no [`docker-compose.yml`](./docker-compose.yml) possui **5 serv
 2. **`nuvemcore-opencloud` (`opencloudeu/opencloud-rolling:9.0.0`):** Motor principal em Go da plataforma (arquitetura *database-less*), que inclui o provedor de identidade (IDP), os *Spaces* de equipes e o serviço interno de integração `collaboration` (WOPI).
 3. **`nuvemcore-collabora` (`collabora/code:26.04.5.2.1`):** Servidor de edição colaborativa online (planilhas `.xlsx`, textos `.docx` e apresentações `.pptx`) aberto diretamente dentro do navegador.
 4. **`nuvemcore-yjs` (`opencloudeu/yjs:1.1.1`):** Servidor WebSocket auxiliar para sincronização em tempo real de documentos e notas.
-5. **`nuvemcore-radicale` (`tomsquest/docker-radicale:3.9.2.0`):** Servidor leve de agendas e contatos (CalDAV/CardDAV), integrado ao login único pela rota `/caldav/`.
+5. **`nuvemcore-radicale` (`opencloudeu/radicale:v3.9.2`):** Servidor leve de agendas e contatos (CalDAV/CardDAV), integrado ao login único pela rota `/caldav/` (e interface web em `/caldav/.web/`).
 6. **`nuvemcore-collabora-proof-key` (`alpine/openssl:3.5.9` — *one-shot*):** Executa apenas uma vez na inicialização para gerar a chave RSA de prova criptográfica do protocolo WOPI e encerra em seguida (`restart: "no"`).
 
 ---

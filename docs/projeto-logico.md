@@ -75,7 +75,7 @@ Os serviços rodam isolados dentro da rede virtual interna **`opencloud-net`**, 
 | **`nuvemcore-opencloud`** | `opencloudeu/opencloud-rolling:9.0.0` | `9200/tcp` | **Motor Principal em Go (*Database-less*):** Grava arquivos direto em RAID 1 (DecomposedFS), provê autenticação (IDP), RBAC, *Spaces* e executa o serviço **WOPI (`collaboration`) embutido** no próprio binário. |
 | **`nuvemcore-collabora`** | `collabora/code:26.04.5.2.1` | `9980/tcp` | **Collabora Online:** Suíte LibreOffice na web integrada via protocolo WOPI para edição simultânea de planilhas (`.xlsx`), documentos (`.docx`) e apresentações (`.pptx`) no navegador. |
 | **`nuvemcore-yjs`** | `opencloudeu/yjs:1.1.1` | `1234/tcp` | **Sincronização WebSocket (CRDT):** Servidor auxiliar de colaboração em tempo real acessado pelo proxy do NuvemCore na rota `/yjs`. |
-| **`nuvemcore-radicale`** | `tomsquest/docker-radicale:3.9.2.0` | `5232/tcp` | **Agenda e Contatos (CalDAV/CardDAV):** Integrado ao proxy do NuvemCore na rota `/caldav/` (via cabeçalho `X-Remote-User`), mantendo calendários de reuniões e reservas do laboratório. |
+| **`nuvemcore-radicale`** | `opencloudeu/radicale:v3.9.2` | `5232/tcp` | **Agenda e Contatos (CalDAV/CardDAV):** Integrado ao proxy do NuvemCore na rota `/caldav/` (via cabeçalho `X-Remote-User`) e interface web `/caldav/.web/`, mantendo calendários de reuniões e reservas do laboratório. |
 | **`nuvemcore-collabora-proof-key`** | `alpine/openssl:3.5.9` *(one-shot)* | — | **Gerador de Chave WOPI:** Executa uma única vez na primeira subida para gerar a chave RSA 4096 bits compartilhada entre o OpenCloud e o Collabora e encerra (`restart: "no"`). |
 
 ### 4.2 Diagrama do Fluxo Interno no Servidor (`192.168.20.10`)
@@ -93,7 +93,7 @@ flowchart TD
             OpenCloud["2. nuvemcore-opencloud (v9.0.0 :9200)<br/>• Login / IDP + Spaces RBAC<br/>• Serviço WOPI (collaboration) embutido"]
             Collabora["3. nuvemcore-collabora (:9980)<br/>+ init nuvemcore-collabora-proof-key<br/>• Edição simultânea (.xlsx, .docx, .pptx)"]
             Yjs["4. nuvemcore-yjs (v1.1.1 :1234)<br/>• WebSocket CRDT (/yjs)"]
-            Radicale["5. nuvemcore-radicale (v3.9.2.0 :5232)<br/>• Calendários e Contatos (CalDAV /caldav/)"]
+            Radicale["5. nuvemcore-radicale (v3.9.2 :5232)<br/>• Calendários e Contatos (CalDAV /caldav/)"]
         end
     end
 
