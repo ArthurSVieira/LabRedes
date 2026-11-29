@@ -88,7 +88,7 @@ Quando o script terminar, ele exibirá no terminal a URL exata gerada para a sua
 
 ### Credenciais Padrão para Teste (Navegador)
 - **URL do Painel NuvemCore:** `https://nuvemcore.<IP-DO-SERVIDOR>.nip.io`
-- **URL da Agenda (CalDAV):** `https://nuvemcore.<IP-DO-SERVIDOR>.nip.io/caldav/`
+- **URL da Agenda (Radicale Web / CalDAV):** `https://nuvemcore.<IP-DO-SERVIDOR>.nip.io/caldav/.web/` (interface web) e `/caldav/` (endpoint CalDAV para Thunderbird/celular)
 - **Usuário Administrador:** `admin`
 - **Senha Inicial:** `NuvemCore2026` *(credencial padrão apenas para testes acadêmicos; em ambiente de produção, defina `INITIAL_ADMIN_PASSWORD` e `COLLABORA_ADMIN_PASSWORD` próprios antes da primeira subida ou altere a senha imediatamente após o primeiro login)*
 

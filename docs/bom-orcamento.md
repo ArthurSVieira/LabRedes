@@ -3,7 +3,7 @@
 > **Contexto Acadêmico:** Orçamento elaborado para a disciplina de **Laboratório de Redes de Computadores (DCOMP/UFS)** no estudo de caso da Sala 201 do Prédio CT-12 (UFES — Edital FEST nº 011/2025), contemplando a implantação da solução **NuvemCore**.
 >
 > **Arquivos de Planilha Anexados:**
-> - **Planilha Oficial do TP-Link Omada (com colunas PNCP em laranja e abas de Cobertura/Topologia):** [`CT12- Sala201(GPEI).xlsx`](./CT12-%20Sala201(GPEI).xlsx)
+> - **Planilha Oficial do TP-Link Omada (com colunas PNCP em laranja e abas de Cobertura/Topologia):** [`CT12- Sala201(GPEI).xlsx`](./CT12-%20Sala201%28GPEI%29.xlsx)
 > - **Planilha consolidada em CSV:** [`BOM-orcamento.csv`](../BOM-orcamento.csv)
 
 ---

@@ -62,7 +62,7 @@ Os documentos detalhados do projeto foram elaborados seguindo a metodologia *Top
   - **Arquivo de Simulação do Cisco Packet Tracer:** [`docs/topologia-cisco.pkt`](./docs/topologia-cisco.pkt)
 - **[Projeto Físico e Governança — `docs/projeto-fisico.md`](./docs/projeto-fisico.md):** Planta baixa de lançamento dos `689,00 m` de cabo Cat.6, mapa de cobertura Wi-Fi 5GHz, diagrama vertical de ocupação do Rack de Piso de 24U, plano de identificação e critérios esperados de certificação TIA-568-C.2 dos 49 pontos e inventário de ativos críticos.
 - **[Lista de Materiais e Orçamento — `docs/bom-orcamento.md`](./docs/bom-orcamento.md):** Orçamento completo baseado em Atas de Registro de Preços vigentes no PNCP, somando `R$ 48.100,00` para a parte de rede, rack de piso e servidor 1U, e `R$ 271.850,00` no projeto completo com os 48 computadores, projetor e impressora.
-  - **Planilha Exportada do TP-Link Omada com Atas PNCP:** [`docs/CT12- Sala201(GPEI).xlsx`](./docs/CT12-%20Sala201(GPEI).xlsx)
+  - **Planilha Exportada do TP-Link Omada com Atas PNCP:** [`docs/CT12- Sala201(GPEI).xlsx`](./docs/CT12-%20Sala201%28GPEI%29.xlsx)
   - **Planilha Resumo em CSV:** [`BOM-orcamento.csv`](./BOM-orcamento.csv)
 
 ---
@@ -117,7 +117,7 @@ curl -k -I https://localhost
 ### Acesso pelo Navegador Web
 Abra no navegador o endereço mostrado no final da execução do script:
 - **Painel Principal NuvemCore:** `https://nuvemcore.<IP-DO-SERVIDOR>.nip.io`
-- **Agenda Compartilhada CalDAV:** `https://nuvemcore.<IP-DO-SERVIDOR>.nip.io/caldav/`
+- **Agenda Compartilhada (Radicale Web / CalDAV):** `https://nuvemcore.<IP-DO-SERVIDOR>.nip.io/caldav/.web/` (interface web) e `/caldav/` (clientes CalDAV como Thunderbird)
 - **Usuário Administrador:** `admin`
 - **Senha Inicial de Teste:** `NuvemCore2026` — em ambiente de produção, altere esta credencial logo após o primeiro login.
 
@@ -145,11 +145,15 @@ Abra no navegador o endereço mostrado no final da execução do script:
 │   ├── docker-compose.yml             # Definição dos 5 serviços permanentes + 1 init container do NuvemCore
 │   └── config/                        # Arquivos de configuração do proxy, CSP, Radicale e Traefik
 └── landing-page/                      # Página de treinamento e apresentação da solução NuvemCore
-    ├── index.html                     # Página principal com abas por perfil de uso e áreas de vídeo
+    ├── index.html                     # Página principal com abas por perfil de uso e vídeos integrados
     ├── logo.png                       # Logo do NuvemCore
     ├── banner.png                     # Banner de capa do NuvemCore
+    ├── video-demo.mp4                 # Vídeo demonstrativo de implantação (AWS EC2 / IaC / Login)
+    ├── video-equipes.mp4              # Tutorial: Spaces, Collabora Online, Versões e Agenda Radicale
+    ├── video-admin.mp4                # Tutorial: Painel Admin, Usuários, Grupos, Cotas e Permissões
+    ├── video-convidados.mp4           # Tutorial: Links Públicos protegidos por senha e Secret File Drop
     ├── css/
     │   └── style.css                  # Folha de estilos em layout de duas colunas
     └── js/
-        └── script.js                  # Script de troca de abas e botão de copiar comandos
+        └── script.js                  # Troca de abas, cópia de comandos e reprodução exclusiva dos vídeos
 ```
