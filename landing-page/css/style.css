@@ -286,8 +286,8 @@ code {
 
 .tab-content-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 290px;
-  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
   align-items: start;
 }
 
@@ -328,6 +328,8 @@ code {
 
 .tab-video-box video {
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 4px;
   background-color: #000;
   display: block;
@@ -394,6 +396,8 @@ code {
 
 .video-frame video {
   width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: 4px;
   background-color: #000;
   display: block;

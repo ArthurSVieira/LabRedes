@@ -9,11 +9,30 @@ function copyCode(button) {
   });
 }
 
+function pauseOtherVideos(activeVideo) {
+  document.querySelectorAll('video').forEach((video) => {
+    if (video !== activeVideo && !video.paused) {
+      video.pause();
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('video').forEach((video) => {
+    video.addEventListener('play', () => pauseOtherVideos(video));
+  });
+});
+
 function openTab(event, tabId) {
   const panels = document.querySelectorAll('.tab-panel');
   const buttons = document.querySelectorAll('.tab-btn');
 
   panels.forEach((panel) => {
+    if (panel.id !== tabId) {
+      panel.querySelectorAll('video').forEach((video) => {
+        if (!video.paused) video.pause();
+      });
+    }
     panel.classList.remove('active');
   });
 
