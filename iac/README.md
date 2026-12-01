@@ -18,7 +18,8 @@ iac/
     │   ├── apps.yaml                 # Configuração de extensões web
     │   ├── banned-password-list.txt  # Lista básica de senhas fracas bloqueadas
     │   ├── csp.yaml                  # Políticas de Segurança de Conteúdo (CSP para o Collabora)
-    │   └── proxy.yaml                # Rotas internas do proxy (/caldav, /carddav e /yjs)
+    │   ├── proxy.yaml                # Rotas internas do proxy (/caldav, /carddav e /yjs)
+    │   └── themes/nuvemcore/         # Identidade visual (theme.json, logos e fundo da tela de login)
     ├── radicale/
     │   └── config                    # Configuração do servidor de calendário (autenticação via proxy)
     └── traefik/

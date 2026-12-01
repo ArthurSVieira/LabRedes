@@ -1,0 +1,160 @@
+{
+  "common": {
+    "name": "NuvemCore",
+    "slogan": "NuvemCore — Infraestrutura e Colaboração Local",
+    "logo": "themes/nuvemcore/assets/logo-login.png",
+    "logoMobile": "themes/nuvemcore/assets/logo-mobile.png",
+    "urls": {
+      "accessDeniedHelp": "",
+      "imprint": "",
+      "privacy": "",
+      "accessibility": ""
+    },
+    "shareRoles": {
+      "b1e2218d-eef8-4d4c-b82d-0f1a1b48f3b5": {
+        "iconName": "eye"
+      },
+      "a8d5fe5e-96e3-418d-825b-534dbdf22b99": {
+        "iconName": "eye"
+      },
+      "2d00ce52-1fc2-4dbc-8b95-a73b73395f5a": {
+        "iconName": "pencil"
+      },
+      "fb6c3e19-e378-47e5-b277-9732f9de6e21": {
+        "iconName": "pencil"
+      },
+      "58c63c02-1d89-4572-916a-870abc5a1b7d": {
+        "iconName": "pencil"
+      },
+      "312c0871-5ef7-4b3a-85b6-0e4074c64049": {
+        "iconName": "user-star"
+      },
+      "1c996275-f1c9-4e71-abdf-a42f6495e960": {
+        "iconName": "upload"
+      },
+      "aa97fe03-7980-45ac-9e50-b325749fd7e6": {
+        "iconName": "shield"
+      }
+    }
+  },
+  "clients": {
+    "android": {},
+    "desktop": {},
+    "ios": {},
+    "web": {
+      "defaults": {
+        "name": "NuvemCore",
+        "slogan": "NuvemCore — Infraestrutura e Colaboração Local",
+        "logo": "themes/nuvemcore/assets/logo-light.png",
+        "logoMobile": "themes/nuvemcore/assets/logo-mobile.png",
+        "favicon": "themes/nuvemcore/assets/favicon.png"
+      },
+      "themes": [
+        {
+          "isDark": false,
+          "label": "NuvemCore Claro",
+          "logo": "themes/nuvemcore/assets/logo-light.png",
+          "logoMobile": "themes/nuvemcore/assets/logo-mobile.png",
+          "designTokens": {
+            "roles": {
+              "primary": "#1b4fd8",
+              "onPrimary": "#ffffff",
+              "primaryContainer": "#d5eaf8",
+              "onPrimaryContainer": "#050a30",
+              "secondary": "#050a30",
+              "onSecondary": "#ffffff",
+              "secondaryContainer": "#dde7f9",
+              "onSecondaryContainer": "#050a30",
+              "tertiary": "#5b2cc4",
+              "onTertiary": "#ffffff",
+              "tertiaryContainer": "#ebe2ff",
+              "onTertiaryContainer": "#1f0954",
+              "error": "#ba1a1a",
+              "onError": "#ffffff",
+              "errorContainer": "#ffdad6",
+              "onErrorContainer": "#410002",
+              "background": "#ffffff",
+              "onBackground": "#0f1526",
+              "surface": "#ffffff",
+              "onSurface": "#0f1526",
+              "surfaceVariant": "#e1e8f5",
+              "onSurfaceVariant": "#3f4961",
+              "outline": "#6e7a94",
+              "outlineVariant": "#c3cde0",
+              "shadow": "#000000",
+              "scrim": "#000000",
+              "inverseSurface": "#1a2238",
+              "inverseOnSurface": "#eef2fa",
+              "inversePrimary": "#9bc2f1",
+              "primaryFixed": "#d5eaf8",
+              "onPrimaryFixed": "#050a30",
+              "secondaryFixed": "#dde7f9",
+              "onSecondaryFixed": "#050a30",
+              "tertiaryFixed": "#ebe2ff",
+              "onTertiaryFixed": "#1f0954",
+              "surfaceDim": "#d7deeb",
+              "surfaceBright": "#f8faff",
+              "surfaceContainerLowest": "#ffffff",
+              "surfaceContainerLow": "#f6f9fe",
+              "surfaceContainer": "#eff4fc",
+              "surfaceContainerHigh": "#e8effa",
+              "surfaceContainerHighest": "#e0e9f7"
+            }
+          }
+        },
+        {
+          "isDark": true,
+          "label": "NuvemCore Escuro",
+          "logo": "themes/nuvemcore/assets/logo-dark.png",
+          "logoMobile": "themes/nuvemcore/assets/logo-mobile.png",
+          "designTokens": {
+            "roles": {
+              "primary": "#33adeb",
+              "onPrimary": "#050a30",
+              "primaryContainer": "#1b1d74",
+              "onPrimaryContainer": "#d5eaf8",
+              "secondary": "#9bc2f1",
+              "onSecondary": "#050a30",
+              "secondaryContainer": "#18244d",
+              "onSecondaryContainer": "#d5eaf8",
+              "tertiary": "#b794f6",
+              "onTertiary": "#1f0954",
+              "tertiaryContainer": "#3b1d7a",
+              "onTertiaryContainer": "#ebe2ff",
+              "error": "#ffb4ab",
+              "onError": "#690005",
+              "errorContainer": "#93000a",
+              "onErrorContainer": "#ffb4ab",
+              "background": "#0b0f1f",
+              "onBackground": "#e4e9f5",
+              "surface": "#0b0f1f",
+              "onSurface": "#e4e9f5",
+              "surfaceVariant": "#252f4d",
+              "onSurfaceVariant": "#b8c4de",
+              "outline": "#7d8ba8",
+              "outlineVariant": "#2c3859",
+              "shadow": "#000000",
+              "scrim": "#000000",
+              "inverseSurface": "#e4e9f5",
+              "inverseOnSurface": "#0f1526",
+              "inversePrimary": "#1b4fd8",
+              "primaryFixed": "#d5eaf8",
+              "onPrimaryFixed": "#050a30",
+              "secondaryFixed": "#dde7f9",
+              "onSecondaryFixed": "#050a30",
+              "tertiaryFixed": "#ebe2ff",
+              "onTertiaryFixed": "#1f0954",
+              "surfaceDim": "#070a16",
+              "surfaceBright": "#273152",
+              "surfaceContainerLowest": "#060914",
+              "surfaceContainerLow": "#0e1326",
+              "surfaceContainer": "#12182e",
+              "surfaceContainerHigh": "#19213d",
+              "surfaceContainerHighest": "#222c4f"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

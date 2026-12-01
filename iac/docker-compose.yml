@@ -81,6 +81,12 @@ services:
       COLLABORATION_APP_INSECURE: "${INSECURE:-false}"
       COLLABORATION_CS3API_DATAGATEWAY_INSECURE: "${INSECURE:-false}"
       WEB_OPTION_YJS_SERVER_URL: wss://${OC_DOMAIN:-nuvemcore.192.168.20.10.nip.io}/yjs
+      # Identidade visual White-Label (NuvemCore) — tema paralelo sem alterar o tema padrão
+      WEB_ASSET_THEMES_PATH: /etc/opencloud/themes
+      WEB_UI_THEME_PATH: /themes/nuvemcore/theme.json
+      IDP_LOGIN_BACKGROUND_URL: /themes/nuvemcore/assets/login-bg.svg
+      IDP_DEFAULT_SIGNIN_PAGE_TEXT: "Entrar no NuvemCore"
+      IDP_DEFAULT_LOGO_TARGET_URI: https://${OC_DOMAIN:-nuvemcore.192.168.20.10.nip.io}
     volumes:
       - opencloud-config:/etc/opencloud
       - opencloud-data:/var/lib/opencloud
@@ -88,6 +94,7 @@ services:
       - ./config/opencloud/apps.yaml:/etc/opencloud/apps.yaml:ro
       - ./config/opencloud/proxy.yaml:/etc/opencloud/proxy.yaml:ro
       - ./config/opencloud/banned-password-list.txt:/etc/opencloud/banned-password-list.txt:ro
+      - ./config/opencloud/themes:/etc/opencloud/themes:ro
     labels:
       - "traefik.enable=true"
       - "traefik.http.middlewares.hsts-header.headers.stsSeconds=31536000"
