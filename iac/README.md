@@ -58,8 +58,8 @@ Para implantar a pilha completa do **NuvemCore** no Ubuntu Server, considere o s
 No terminal do Ubuntu Server, execute:
 
 ```bash
-git clone https://github.com/DCOMP-UFS/lab-redes-turma1-2026-2-repo-ArthurSVieira.git
-cd lab-redes-turma1-2026-2-repo-ArthurSVieira/iac
+git clone https://github.com/ArthurSVieira/LabRedes.git
+cd LabRedes/iac
 ```
 
 ### Executar o script de provisionamento
